@@ -110,8 +110,6 @@
             box-shadow: 0 14px 40px rgba(180, 140, 170, 0.2);
         }
  
- 
- 
         .tech-stack {
             display: flex;
             flex-wrap: wrap;
@@ -133,6 +131,8 @@
         .tech-spotify  { background: #e8f7ec; color: #1a7a3a; }
         .tech-frontend { background: var(--light-pink); color: var(--accent-purple); }
         .tech-css      { background: #f0e8fd; color: #6a3a9a; }
+        .tech-vercel   { background: #f0f0f0; color: #333; }
+        .tech-auth     { background: #fff3e0; color: #a05a00; }
  
         .card-top {
             display: flex;
@@ -172,6 +172,7 @@
         .tag-pink  { background: var(--light-pink);  color: var(--accent-purple); }
         .tag-mint  { background: #d4f0e8;             color: #3a7a5a;              }
         .tag-brown { background: #f0e3d3;             color: #7a4a30;              }
+        .tag-ramen { background: #fff0d4;             color: #a06010;              }
  
         .project-period {
             font-size: 11px;
@@ -204,7 +205,6 @@
             top: 3px;
         }
  
- 
         .github-link {
             display: inline-flex;
             align-items: center;
@@ -232,7 +232,6 @@
             fill: var(--accent-blue);
         }
  
-        /* Live link */
         .live-link {
             display: inline-flex;
             align-items: center;
@@ -289,7 +288,6 @@
             .page-title  { font-size: 28px; }
             .project-card { padding: 22px 20px; }
             .card-top    { flex-direction: column; gap: 8px; }
- 
         }
     </style>
 </head>
@@ -320,7 +318,6 @@
                     </div>
                 </div>
  
-                <!-- Tech stack pills -->
                 <div class="tech-stack">
                     <span class="tech-pill tech-nextjs">Next.js</span>
                     <span class="tech-pill tech-react">React</span>
@@ -349,7 +346,49 @@
                     </a>
                 </div>
             </div>
- 
+
+            <!-- Project 2 — noodle shrine -->
+            <div class="project-card">
+                <div class="card-top">
+                    <div class="card-emoji">🍜</div>
+                    <div class="card-meta">
+                        <div class="project-title">noodle shrine — Instant Ramen Ranker</div>
+                        <div>
+                            <span class="project-tag tag-ramen">Personal Project</span>
+                            <span class="project-tag tag-pink">Full Stack</span>
+                        </div>
+                        <div class="project-period">2026</div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <span class="tech-pill tech-nextjs">Next.js</span>
+                    <span class="tech-pill tech-react">React</span>
+                    <span class="tech-pill tech-auth">Auth (Sessions)</span>
+                    <span class="tech-pill tech-vercel">Vercel</span>
+                    <span class="tech-pill tech-css">CSS</span>
+                </div>
+
+                <div class="card-divider"></div>
+
+                <ul class="bullet-list">
+                    <li>Built a community ramen rating app in <strong>Next.js</strong> where users rate instant noodles 1–10 via tappable hearts and watch <strong>live-updating community averages</strong> across 20+ varieties.</li>
+                    <li>Implemented <strong>user auth</strong> with sign-up/sign-in and <code>httpOnly</code> session cookies via custom Next.js API routes, keeping all auth and data logic isolated in a single <code>store.js</code> layer for easy backend swapping.</li>
+                    <li>Designed a filterable, sortable ramen grid (by brand, heat, type, country) with a live leaderboard, deployed to <strong>Vercel</strong>.</li>
+                </ul>
+
+                <div>
+                    <a href="https://noodleshrine.vercel.app" target="_blank" class="live-link">
+                        ✦ view live site
+                    </a>
+                    <a href="https://github.com/chewytapioca/noodleshrine" target="_blank" class="github-link">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        view on github
+                    </a>
+                </div>
+            </div>
  
             <!-- Project 3 -->
             <div class="project-card">
