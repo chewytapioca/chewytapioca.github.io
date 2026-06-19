@@ -133,6 +133,7 @@
         .tech-css      { background: #f0e8fd; color: #6a3a9a; }
         .tech-vercel   { background: #f0f0f0; color: #333; }
         .tech-auth     { background: #fff3e0; color: #a05a00; }
+        .tech-sql      { background: #e8f0e8; color: #2a6a2a; }
  
         .card-top {
             display: flex;
@@ -365,16 +366,16 @@
                     <span class="tech-pill tech-nextjs">Next.js</span>
                     <span class="tech-pill tech-react">React</span>
                     <span class="tech-pill tech-auth">Auth (Sessions)</span>
+                    <span class="tech-pill tech-sql">SQL</span>
                     <span class="tech-pill tech-vercel">Vercel</span>
-                    <span class="tech-pill tech-css">CSS</span>
                 </div>
 
                 <div class="card-divider"></div>
 
                 <ul class="bullet-list">
                     <li>Built a community ramen rating app in <strong>Next.js</strong> where users rate instant noodles 1–10 via tappable hearts and watch <strong>live-updating community averages</strong> across 20+ varieties.</li>
-                    <li>Implemented <strong>user auth</strong> with sign-up/sign-in and <code>httpOnly</code> session cookies via custom Next.js API routes, keeping all auth and data logic isolated in a single <code>store.js</code> layer for easy backend swapping.</li>
-                    <li>Designed a filterable, sortable ramen grid (by brand, heat, type, country) with a live leaderboard, deployed to <strong>Vercel</strong>.</li>
+                    <li>Designed a normalized <strong>SQL schema</strong> (<code>users</code>, <code>ramens</code>, <code>ratings</code>) with a composite primary key on <code>(user_id, ramen_id)</code> and <code>AVG(score)</code> aggregation for real-time leaderboard queries; abstracted behind a <code>store.js</code> data layer for clean backend swapping.</li>
+                    <li>Implemented <strong>user auth</strong> with sign-up/sign-in and <code>httpOnly</code> session cookies via custom Next.js API routes, with a filterable and sortable ramen grid deployed to <strong>Vercel</strong>.</li>
                 </ul>
 
                 <div>
