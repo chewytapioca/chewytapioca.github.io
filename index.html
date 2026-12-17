@@ -3,350 +3,437 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christina's Portfolio - welcome (ˆ ◡ ˆ)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        :root {
-            --cream: #fef9f3;
-            --light-blue: #d4e9f7;
-            --light-pink: #f5e3f0;
-            --pale-pink: #fde8f0;
-            --accent-pink: #f5b3d4;
-            --accent-purple: #8b5a7a;
-            --text-dark: #2d2d2d;
-            --light-gray: #f0f0f0;
-        }
+    <title>Christina Nguyen — Portfolio</title>
 
-        body {
-            font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, #fef9f3 0%, #f5e3f0 50%, #d4e9f7 100%);
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
+    <meta name="description"
+        content="Web applications and data projects by Christina Nguyen, an Informatics student at the University of Washington.">
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Header */
-        .header {
-            position: relative;
-            margin-bottom: 60px;
-            text-align: center;
-        }
-
-        .welcome-bar {
-            display: inline-block;
-            background: var(--light-blue);
-            padding: 12px 30px;
-            border-radius: 30px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            animation: slideDown 0.8s ease-out;
-        }
-
-        .flower-decoration {
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 40px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateX(-50%) translateY(0px); }
-            50% { transform: translateX(-50%) translateY(-10px); }
-        }
-
-        /* Main Grid */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-            margin-bottom: 60px;
-        }
-
-        .left-section {
-            display: flex;
-            flex-direction: column;
-            gap: 50px;
-        }
-
-        /* Folder Icons */
-        .folder-section {
-            display: flex;
-            gap: 40px;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .folder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .folder:hover {
-            transform: translateY(-5px);
-        }
-
-        .folder-icon {
-            width: 160px;
-            height: 140px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0;
-            font-size: 60px;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            box-shadow: none;
-            border: none;
-            transition: transform 0.3s ease;
-            position: relative;
-            overflow: visible;
-        }
-
-        .folder:hover .folder-icon {
-            box-shadow: none;
-            transform: scale(1.05);
-        }
-
-        .folder-pink {
-            background-image: url('cat-pink.png');
-        }
-
-        .folder-blue {
-            background-image: url('cat-blue.png');
-        }
-
-        .folder-label {
-            font-size: 16px;
-            font-weight: 600;
-            text-align: center;
-            letter-spacing: 0.3px;
-            font-family: 'Fredoka', sans-serif;
-        }
-
-        /* Education & Skills */
-        .info-section {
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        .info-block {
-            margin-bottom: 25px;
-        }
-
-        .info-title {
-            font-family: 'Fredoka', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent-purple);
-        }
-
-        .info-content {
-            font-size: 13px;
-            line-height: 1.8;
-            color: var(--text-dark);
-        }
-
-    
-        .right-section {
-            animation: fadeInUp 0.8s ease-out 0.3s both;
-        }
-
-        .about-card {
-            background: var(--light-blue);
-            border-radius: 20px;
-            padding: 40px 30px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            border: 3px solid rgba(255, 255, 255, 0.7);
-            background-image: radial-gradient(circle, #a8d4e8 15%, transparent 15%);
-            background-size: 20px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-card::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-
-        .about-title {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .cat-mascot {
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        .cat-mascot img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .about-text {
-            font-size: 14px;
-            line-height: 1.8;
-            text-align: center;
-            color: var(--text-dark);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .folder-section {
-                justify-content: center;
-            }
-
-            .welcome-bar {
-                font-size: 12px;
-                padding: 10px 20px;
-            }
-
-            .folder {
-                gap: 10px;
-            }
-
-            .folder-icon {
-                width: 100px;
-                height: 85px;
-                font-size: 50px;
-            }
-
-            .about-card {
-                padding: 30px 20px;
-            }
-
-            .cat-mascot {
-                width: 120px;
-                height: 120px;
-                font-size: 80px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="welcome-bar">welcome (ˆ ◡ ˆ)</div>
-        </div>
 
-        <div class="main-grid">
-            <!-- Left Section -->
-            <div class="left-section">
-                <!-- Folder Icons -->
-                <div class="folder-section">
-                    <a href="experience.html" class="folder">
-                        <div class="folder-icon folder-pink">
-                        </div>
-                        <div class="folder-label">experience</div>
-                    </a>
-                    <a href="projects.html" class="folder">
-                        <div class="folder-icon folder-blue">
-                        </div>
-                        <div class="folder-label">my projects</div>
-                    </a>
-                </div>
+<body id="top">
 
-                <!-- Education & Skills -->
-                <div class="info-section">
-                    <div class="info-block">
-                        <div class="info-title">education:</div>
-                        <div class="info-content">BS in Informatics at University of Washington</div>
-                    </div>
+    <a class="skip" href="#work">Skip to work</a>
 
-                    <div class="info-block">
-                        <div class="info-title">skills:</div>
-                        <div class="info-content">
-                            <p>coding languages – Java, Python, SQL, R </p>
-                            <p>frameworks - React, Node.js </p>
-                        </div>
-                    </div>
-                    </a>
-                </div>
+    <!-- Navigation -->
+    <header>
+
+        <a class="logo" href="#top">
+            c.n <i>♡</i>
+        </a>
+
+        <nav aria-label="Portfolio">
+
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+
+            <!-- GitHub -->
+            <a class="social"
+               href="https://github.com/chewytapioca"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="GitHub profile">
+
+                <img src="github.webp" alt="GitHub">
+                My Github
+
+            </a>
+
+            <!-- LinkedIn -->
+            <a class="social connect"
+               href="https://www.linkedin.com/in/christina-nguyen-00780433a/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="lets connect on LinkedIn">
+
+                <span class="in">
+                    <img src="linkedin.webp" alt="LinkedIn">
+                </span>
+
+                Let's connect!
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <section class="intro">
+
+            <div class="copy">
+
+                <small>01 &nbsp; / &nbsp; Seattle, WA</small>
+
+                <h1>
+                    Christina<br>
+                    <em>Nguyen</em>
+
+                    <!-- Animated bow -->
+                    <svg class="bow"
+                         aria-hidden="true"
+                         viewBox="0 0 100 80"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2.4"
+                         stroke-linecap="round">
+
+                        <path d="M47 34C14 -5 6 6 9 27S28 42 47 34
+                        C21 23 19 31 28 34M53 34C84 -6 98 9 90 29
+                        S63 40 53 34C74 22 82 31 68 34
+                        M48 38C39 66 17 50 13 72
+                        M52 38C60 65 80 46 86 70"/>
+
+                        <circle cx="50" cy="35" r="4"/>
+
+                    </svg>
+
+                </h1>
+
+                <p>
+                    I study Informatics at the University of Washington.
+                    I build web apps for everyday routines, from planning
+                    a study session to finding a new favorite ramen.
+                </p>
+
+                <a class="line" href="#work">
+                    Explore my work! <span>↓</span>
+                </a>
+
             </div>
 
-            <!-- Right Section -->
-            <div class="right-section">
-                <div class="about-card">
-                    <div class="about-title">about me!</div>
-                    <div class="cat-mascot"><img src="squirrel.png" alt="squirrel mascot" /></div>
-                    <div class="about-text">
-                        hello! i'm christina and i'm an aspiring developer majoring in informatics :)
-                    </div>
+            <!-- Rilakkuma train -->
+            <div class="still">
+
+                <div class="photo hero">
+
+                    <img src="rilakkuma.webp"
+                         alt="Pastel pink Rilakkuma train">
+
                 </div>
+
+                <!-- Animated sparkles -->
+                <i class="glint" aria-hidden="true">✧</i>
+                <i class="glint tiny" aria-hidden="true">✦</i>
+
             </div>
-        </div>
-    </div>
+
+        </section>
+
+        <!-- Featured projects -->
+        <section id="work">
+
+            <div class="label">
+
+                <h2>Selected <em>Work</em></h2>
+
+                <small>02 / Projects</small>
+
+            </div>
+
+            <div class="features">
+
+                <!-- Plumbob Protector -->
+                <article>
+
+                    <a href="https://chewytapioca.github.io/plumbob-protector/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="photo gem">
+
+                            <img src="plumbob.webp"
+                                 alt="The Sims green plumbob"
+                                 loading="lazy">
+
+                        </div>
+
+                        <h3>
+                            Plumbob Protector <span>↗</span>
+                        </h3>
+
+                    </a>
+
+                    <small>INFO 410 · React · Python</small>
+
+                    <p>
+                        Where do new Sims 4 players get stuck when
+                        installing mods? My teammate and I used survey
+                        responses and Reddit posts to design a download
+                        checklist and a step-by-step troubleshooting guide.
+                    </p>
+
+                    <a class="line"
+                       href="https://github.com/chewytapioca/plumbob-protector"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Source code ↗
+
+                    </a>
+
+                </article>
+
+                <!-- Daymark -->
+                <article>
+
+                    <a href="https://daymark-draft2.web.app/overview"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="photo planner">
+
+                            <img src="notebook.webp"
+                                 alt="Japanese Campus character notebook"
+                                 loading="lazy">
+
+                        </div>
+
+                        <h3>
+                            Daymark <span>↗</span>
+                        </h3>
+
+                    </a>
+
+                    <small>INFO 340 · React · Firebase</small>
+
+                    <p>
+                        A study dashboard for planning a day, running
+                        a Pomodoro timer, and reflecting afterward.
+                        I worked on sign-in, page routing, and the
+                        account details students see when they log in.
+                    </p>
+
+                    <a class="line"
+                       href="https://daymark-draft2.web.app/overview"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Open dashboard ↗
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <!-- Project index -->
+            <div class="archive">
+
+                <h3>Project index</h3>
+
+                <!-- Project filters -->
+                <div class="filters"
+                     hidden
+                     role="group"
+                     aria-label="Filter project index">
+
+                    <button aria-pressed="true" data-filter="all">
+                        All
+                    </button>
+
+                    <button aria-pressed="false" data-filter="web">
+                        Web Apps
+                    </button>
+
+                    <button aria-pressed="false" data-filter="data">
+                        Data Analysis
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Cà Phê Cloud -->
+            <div class="entry" data-type="web">
+
+                <h4>
+                    cà phê cloud
+                    <small>Next.js · Spotify</small>
+                </h4>
+
+                <p>
+                    Choose a café drink to set the length of your
+                    focus session. I built a custom React timer hook,
+                    an SVG progress ring, and a Spotify player for
+                    lo-fi music.
+                </p>
+
+                <a href="https://chewytapioca.github.io/cafe/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Visit café ↗
+
+                </a>
+
+                <a href="https://github.com/chewytapioca/cafe"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Code ↗
+
+                </a>
+
+            </div>
+
+            <!-- Noodle Shrine -->
+            <div class="entry" data-type="web">
+
+                <h4>
+                    noodle shrine
+                    <small>Next.js · SQL</small>
+                </h4>
+
+                <p>
+                    Compare community ratings for over 20 instant
+                    ramen varieties. I used a composite key to keep
+                    one rating per person per variety and SQL
+                    averages to rank the results.
+                </p>
+
+                <a href="https://noodleshrine.vercel.app"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Visit app ↗
+
+                </a>
+
+                <a href="https://github.com/chewytapioca/noodleshrine"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Code ↗
+
+                </a>
+
+            </div>
+
+            <!-- DubsTech Datathon -->
+            <div class="entry" data-type="data">
+
+                <h4>
+                    Health disparities
+                    <small>R · ggplot2</small>
+                </h4>
+
+                <p>
+                    For the 2026 DubsTech Datathon, I built R
+                    pipelines and charts that compared cancer
+                    prevalence and affordability of care across
+                    demographic groups from 2019 through 2023.
+                </p>
+
+                <a href="https://github.com/chewytapioca/health-datathon2026"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Code ↗
+
+                </a>
+
+            </div>
+
+            <!-- INFO 201 -->
+            <div class="entry" data-type="data">
+
+                <h4>
+                    Students, Habits &amp; Income
+                    <small>R · KNN</small>
+                </h4>
+
+                <p>
+                    For INFO 201, I visualized how student habits
+                    varied with income and evaluated a k-nearest
+                    neighbors model for classifying student behavior.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- About and experience -->
+        <section id="about">
+
+            <div class="label">
+
+                <h2>about <em>me</em></h2>
+
+                <small>03 / Experience</small>
+
+            </div>
+
+            <div class="bio">
+
+                <!-- About me -->
+                <div>
+
+                    <h3>Christina Nguyen</h3>
+
+                    <p>
+                        I’m pursuing a B.S. in Informatics at UW
+                        Seattle. I like working on the little details
+                        that make a site easier to use, like where
+                        you land after signing in or how you find
+                        help when a download goes wrong.
+                    </p>
+
+                    <p>
+                        Java, Python, SQL, R, JavaScript, React,
+                        Node.js, Firebase
+                    </p>
+
+                </div>
+
+                <!-- Experience -->
+                <div>
+
+                    <h3>Artisans Books &amp; Coffee</h3>
+
+                    <small>
+                        Web Development Intern · Summer 2024
+                    </small>
+
+                    <p>
+                        I spent 50+ hours working with the owners
+                        to redesign their bookstore website.
+                        I reorganized navigation and built responsive
+                        layouts using HTML, CSS, and JavaScript.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <a href="https://github.com/chewytapioca"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            GitHub ↗
+
+        </a>
+
+        <button id="motion" hidden>
+            Pause motion
+        </button>
+
+        <a href="#top">
+            Back to top ↑
+        </a>
+
+    </footer>
+
 </body>
 </html>

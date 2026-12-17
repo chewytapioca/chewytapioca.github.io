@@ -1,0 +1,1617 @@
+/* ========================================
+   CHRISTINA NGUYEN — PORTFOLIO
+   ======================================== */
+
+/* ========================================
+   01. Color palette
+   ======================================== */
+
+:root {
+    --paper: #f7f5ef;
+    --ink: #363835;
+    --denim: #52616c;
+    --rose: #995f68;
+    --blush: #d8b9be;
+    --dusty-pink: #b98e96;
+    --hairline: #ccc9c1;
+    --soft-gray: #585a58;
+    --shadow: rgba(70, 65, 57, 0.12);
+    --highlight: rgba(209, 179, 183, 0.08);
+}
+
+/* ========================================
+   02. General styling
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: auto;
+    width: min(1120px, 88%);
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.68 Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #e3cdd0;
+    color: var(--ink);
+}
+
+a,
+button {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+button {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+}
+
+a:hover,
+button:hover {
+    color: var(--rose);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+section {
+    scroll-margin-top: 35px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--denim);
+    outline-offset: 5px;
+}
+
+.skip {
+    position: absolute;
+    top: -100px;
+}
+
+.skip:focus {
+    top: 1rem;
+    background: white;
+    z-index: 3;
+}
+
+/* ========================================
+   03. Custom scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cec2bc;
+    border-radius: 20px;
+    border: 2px solid var(--paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #bba6a7;
+}
+
+/* ========================================
+   04. Navigation
+   ======================================== */
+
+header,
+nav,
+.label,
+.archive,
+footer,
+.filters:not([hidden]),
+h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.3rem;
+}
+
+header,
+footer {
+    padding: 20px 0;
+    font-size: 0.93rem;
+}
+
+header,
+section,
+.entry {
+    border-bottom: 1px solid var(--hairline);
+}
+
+header {
+    animation: slideDown 0.8s ease backwards;
+}
+
+nav {
+    gap: clamp(16px, 4vw, 52px);
+}
+
+nav a:not(.social) {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Animated navigation underline */
+
+nav a:not(.social)::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--dusty-pink);
+    border-radius: 50%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+nav a:not(.social):hover::after,
+nav a:not(.social):focus-visible::after {
+    transform: scaleX(1);
+}
+
+nav a:not(.social):hover {
+    color: #a5777f;
+}
+
+/* ========================================
+   05. Logo
+   ======================================== */
+
+.logo {
+    font: italic 36px/1 Georgia, serif;
+    letter-spacing: -0.07em;
+    transition: color 0.3s ease;
+}
+
+.logo i {
+    display: inline-block;
+    color: var(--rose);
+    font: 22px Georgia, serif;
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+.logo:hover i {
+    animation: happyHeart 0.6s ease;
+}
+
+/* ========================================
+   06. Typography
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font: normal 2rem/1.1 Georgia, "Times New Roman", serif;
+    letter-spacing: -0.04em;
+}
+
+em {
+    color: var(--denim);
+}
+
+small {
+    font: 12px/1.6 "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--soft-gray);
+}
+
+p {
+    max-width: 56ch;
+    text-wrap: pretty;
+}
+
+h1 {
+    font-size: clamp(70px, 8.8vw, 112px);
+    line-height: 0.86;
+    margin: 24px 0 30px;
+    letter-spacing: -0.07em;
+}
+
+h1 em {
+    margin-left: 0.32em;
+}
+
+h2 {
+    font-size: clamp(38px, 4.5vw, 62px);
+}
+
+h3 {
+    font-size: clamp(26px, 2.65vw, 36px);
+    margin: 18px 0 8px;
+}
+
+h4 {
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: clamp(22px, 2.4vw, 30px);
+}
+
+/* ========================================
+   07. Introduction
+   ======================================== */
+
+.intro,
+.features,
+.bio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+}
+
+.intro {
+    align-items: center;
+    padding: clamp(36px, 4vw, 64px) 0;
+    grid-template-columns: 1.08fr 1fr;
+}
+
+.copy {
+    padding-left: 3%;
+}
+
+.copy small {
+    display: inline-block;
+    animation: fadeUp 0.7s ease 0.15s backwards;
+}
+
+.copy h1 {
+    animation: fadeUp 0.9s ease 0.25s backwards;
+}
+
+.copy p {
+    max-width: 42ch;
+    font-size: clamp(16px, 1.4vw, 18px);
+    margin: 0 0 25px;
+    animation: fadeUp 0.9s ease 0.4s backwards;
+}
+
+.copy .line {
+    animation: fadeUp 0.9s ease 0.55s backwards;
+}
+
+/* ========================================
+   08. Animated bow
+   ======================================== */
+
+.bow {
+    width: 0.6em;
+    color: #b28185;
+    transform-origin: 50% 42%;
+    vertical-align: middle;
+    animation: ribbonSway 4s ease-in-out infinite;
+    transition: color 0.4s ease;
+}
+
+.bow:hover {
+    color: #d29ba7;
+    animation: ribbonWiggle 0.6s ease;
+}
+
+/* ========================================
+   09. Text links
+   ======================================== */
+
+.line,
+.entry a {
+    display: inline-block;
+    position: relative;
+    font-size: 15px;
+    border-bottom: 1px solid;
+    padding-bottom: 2px;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.line span {
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.copy .line span {
+    animation: bounceArrow 2s ease-in-out infinite;
+}
+
+.line:hover,
+.entry a:hover {
+    color: var(--rose);
+    border-color: var(--dusty-pink);
+}
+
+/* ========================================
+   10. Portfolio images
+   ======================================== */
+
+.still,
+.photo {
+    position: relative;
+}
+
+.photo {
+    overflow: hidden;
+    background: #fff;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition:
+        transform 0.75s ease,
+        filter 0.6s ease;
+}
+
+/* ========================================
+   11. Rilakkuma train
+   ======================================== */
+
+.still {
+    animation:
+        fadeUp 1s ease 0.3s backwards,
+        floating 6s ease-in-out 1.3s infinite;
+}
+
+.hero {
+    aspect-ratio: 1.09;
+    transition:
+        transform 0.6s ease,
+        box-shadow 0.6s ease;
+}
+
+.hero img {
+    object-position: center 56%;
+    transition:
+        transform 1s ease,
+        filter 0.8s ease;
+}
+
+.hero:hover {
+    transform: rotate(-1.5deg);
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+.hero:hover img {
+    transform: scale(1.045);
+    filter: brightness(1.04);
+}
+
+/* ========================================
+   12. Decorative sparkles
+   ======================================== */
+
+.glint {
+    position: absolute;
+    left: 7%;
+    top: 10%;
+    color: #fffdf8;
+    font: 44px Georgia, serif;
+    text-shadow: 0 0 10px #81606066;
+    pointer-events: none;
+    animation: twinkle 3.5s ease-in-out infinite;
+}
+
+.glint.tiny {
+    left: 14%;
+    top: 8%;
+    font-size: 19px;
+    animation: twinkle 2.8s ease-in-out infinite;
+    animation-delay: -1.4s;
+}
+
+.still::after {
+    content: "✧";
+    position: absolute;
+    bottom: 8%;
+    right: 7%;
+    font-size: 32px;
+    color: #fffaf5;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    animation: twinkle 4s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+/* ========================================
+   13. LinkedIn and GitHub
+   ======================================== */
+
+.social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    white-space: nowrap;
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.social img,
+.in {
+    width: 25px;
+    height: 25px;
+    display: block;
+}
+
+.social:hover {
+    transform: translateY(-3px);
+}
+
+.social:hover > img,
+.social:hover .in {
+    animation: iconWiggle 0.65s ease;
+}
+
+/* Remove whitespace around LinkedIn logo */
+
+.in {
+    overflow: hidden;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.in img {
+    width: 226%;
+    height: 226%;
+    max-width: none;
+    margin: -63% 0 0 -63%;
+    filter: invert(1) brightness(4) invert(1);
+}
+
+/* Let's connect indicator */
+
+.connect {
+    color: var(--denim);
+}
+
+.connect::after {
+    content: "↗";
+    display: inline-block;
+    animation: connectArrow 2.8s ease-in-out infinite;
+}
+
+.connect:hover {
+    color: var(--rose);
+}
+
+/* ========================================
+   14. Section headings
+   ======================================== */
+
+.label {
+    margin: 38px 0 30px;
+}
+
+.label h2 {
+    position: relative;
+    width: fit-content;
+}
+
+.label h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: var(--blush);
+    border-radius: 50%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s ease;
+}
+
+.label h2:hover::after {
+    transform: scaleX(1);
+}
+
+/* Highlight section when navigating */
+
+section:target .label h2 {
+    animation: sectionArrival 0.85s ease;
+}
+
+section:target .label h2::after {
+    animation: drawLine 1.8s ease;
+}
+
+/* ========================================
+   15. Featured projects
+   ======================================== */
+
+article {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s ease;
+}
+
+article .photo {
+    transition:
+        box-shadow 0.45s ease,
+        transform 0.45s ease;
+}
+
+article:hover {
+    transform: translateY(-6px);
+}
+
+article:hover .photo {
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+article h3 {
+    transition: color 0.35s ease;
+}
+
+article:hover h3 {
+    color: #9f747c;
+}
+
+article h3 span {
+    float: right;
+    display: inline-block;
+    font: 24px Arial, sans-serif;
+    transition: transform 0.35s ease;
+}
+
+article:hover h3 span {
+    transform: translate(4px, -4px);
+}
+
+article a:is(:hover, :focus-visible) .photo img {
+    transform: scale(1.055);
+}
+
+article .line {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* ========================================
+   16. Plumbob Protector
+   ======================================== */
+
+.gem,
+.planner {
+    aspect-ratio: 1.85;
+}
+
+.gem {
+    background: #fff;
+}
+
+.gem img {
+    object-fit: contain;
+    padding: 4%;
+    animation: plumbobFloat 4s ease-in-out infinite;
+}
+
+.gem:hover img {
+    animation-duration: 2s;
+}
+
+/* ========================================
+   17. Daymark notebook
+   ======================================== */
+
+.planner img {
+    object-position: center 28%;
+    transition:
+        transform 0.9s ease,
+        filter 0.6s ease;
+}
+
+article .planner:hover img {
+    transform: scale(1.08) rotate(-1deg);
+    filter: brightness(1.04);
+}
+
+/* ========================================
+   18. Project index
+   ======================================== */
+
+.archive {
+    margin-top: 62px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.archive h3,
+.bio h3 {
+    margin: 0 0 8px;
+}
+
+/* Project filters */
+
+.filters button {
+    position: relative;
+    font-size: 15px;
+    padding: 6px 0;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.filters button:hover {
+    transform: translateY(-3px);
+    color: #a5777f;
+}
+
+.filters button:active {
+    transform: scale(0.93);
+}
+
+.filters button[aria-pressed="true"] {
+    color: var(--rose);
+    box-shadow: inset 0 -2px #c5a0a7;
+}
+
+/* ========================================
+   19. Individual project descriptions
+   ======================================== */
+
+.entry {
+    position: relative;
+    padding: 20px 0;
+    transition:
+        padding-left 0.4s ease,
+        background-color 0.4s ease;
+}
+
+.entry:last-child {
+    border: 0;
+}
+
+.entry:hover {
+    padding-left: 16px;
+    background-color: var(--highlight);
+}
+
+.entry h4 {
+    transition: color 0.3s ease;
+}
+
+.entry:hover h4 {
+    color: #9f747c;
+}
+
+h4 small {
+    letter-spacing: 0.07em;
+}
+
+.entry p {
+    max-width: 72ch;
+}
+
+.entry a {
+    margin-right: 20px;
+}
+
+/* Little heart appears beside project */
+
+.entry::before {
+    content: "♡";
+    position: absolute;
+    left: -8px;
+    top: 21px;
+    color: var(--dusty-pink);
+    font-size: 17px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(7px) rotate(-15deg);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+.entry:hover::before {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+}
+
+/* ========================================
+   20. About and experience
+   ======================================== */
+
+.bio {
+    padding-bottom: 42px;
+}
+
+.bio > div {
+    transition: transform 0.4s ease;
+}
+
+.bio > div:hover {
+    transform: translateY(-5px);
+}
+
+.bio h3 {
+    transition: color 0.35s ease;
+}
+
+.bio > div:hover h3 {
+    color: #a5777f;
+}
+
+/* ========================================
+   21. Footer
+   ======================================== */
+
+footer {
+    padding: 28px 0 42px;
+}
+
+footer a,
+footer button {
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+footer a:hover,
+footer button:hover {
+    transform: translateY(-3px);
+    color: var(--rose);
+}
+
+footer a[href="#top"]:hover {
+    animation: backToTop 0.7s ease infinite alternate;
+}
+
+/* ========================================
+   22. Scroll reveal animations
+   ======================================== */
+
+@supports (animation-timeline: view()) {
+
+    @media (prefers-reduced-motion: no-preference) {
+
+        .label,
+        .archive,
+        .entry,
+        .bio > div {
+            animation: revealOnScroll linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 85%;
+        }
+
+        .features article:first-child {
+            animation: revealLeft linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 65%;
+        }
+
+        .features article:last-child {
+            animation: revealRight linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 75%;
+        }
+    }
+}
+
+/* ========================================
+   23. Animation keyframes
+   ======================================== */
+
+/* Navigation entrance */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Soft entrance */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo heartbeat */
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* Heart wiggle */
+
+@keyframes happyHeart {
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(-15deg) scale(1.2);
+    }
+
+    60% {
+        transform: rotate(15deg) scale(1.3);
+    }
+}
+
+/* Floating train */
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Swaying ribbon */
+
+@keyframes ribbonSway {
+    0%,
+    100% {
+        transform: rotate(-7deg);
+    }
+
+    50% {
+        transform: rotate(7deg) translateY(-4px);
+    }
+}
+
+/* Ribbon hover */
+
+@keyframes ribbonWiggle {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-18deg) scale(1.12);
+    }
+
+    50% {
+        transform: rotate(15deg) scale(1.15);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+}
+
+/* Twinkling stars */
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.75) rotate(-12deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(15deg);
+    }
+}
+
+/* Explore work arrow */
+
+@keyframes bounceArrow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+/* Section navigation */
+
+@keyframes sectionArrival {
+    0% {
+        color: #b78790;
+        transform: translateX(-12px);
+    }
+
+    100% {
+        color: var(--ink);
+        transform: translateX(0);
+    }
+}
+
+/* Hand-drawn underline */
+
+@keyframes drawLine {
+    0% {
+        transform: scaleX(0);
+    }
+
+    45%,
+    70% {
+        transform: scaleX(1);
+    }
+
+    100% {
+        transform: scaleX(0);
+    }
+}
+
+/* Floating plumbob */
+
+@keyframes plumbobFloat {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+/* Social icon wiggle */
+
+@keyframes iconWiggle {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+}
+
+/* LinkedIn connect arrow */
+
+@keyframes connectArrow {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(3px, -3px);
+    }
+}
+
+/* Back to top */
+
+@keyframes backToTop {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-4px);
+    }
+}
+
+/* Reveal content while scrolling */
+
+@keyframes revealOnScroll {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Reveal project from left */
+
+@keyframes revealLeft {
+    from {
+        opacity: 0;
+        translate: -20px 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Reveal project from right */
+
+@keyframes revealRight {
+    from {
+        opacity: 0;
+        translate: 20px 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ========================================
+   24. Tablet layout
+   ======================================== */
+
+@media (max-width: 760px) {
+
+    body {
+        width: 90%;
+    }
+
+    .intro,
+    .features,
+    .bio {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .copy {
+        padding: 0;
+    }
+
+    h1 {
+        font-size: clamp(60px, 16vw, 102px);
+    }
+
+    .hero {
+        aspect-ratio: 1.09;
+    }
+
+    .label {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 30px 0 20px;
+    }
+
+    .label small,
+    h4 small {
+        font-size: 10px;
+    }
+
+    .archive {
+        margin-top: 44px;
+        flex-wrap: wrap;
+    }
+
+    .archive,
+    .filters:not([hidden]),
+    h4 {
+        gap: 12px;
+    }
+
+    h4 small {
+        width: 100%;
+    }
+
+    footer,
+    header {
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .bio {
+        gap: 16px;
+    }
+
+    .entry:hover {
+        padding-left: 12px;
+    }
+
+    .entry::before {
+        left: -6px;
+        font-size: 14px;
+    }
+
+    .still::after {
+        font-size: 24px;
+    }
+}
+
+/* ========================================
+   25. Mobile layout
+   ======================================== */
+
+@media (max-width: 530px) {
+
+    header {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    nav {
+        gap: 12px;
+        margin-left: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .social img,
+    .in {
+        width: 21px;
+        height: 21px;
+    }
+
+    .in img {
+        width: 226%;
+        height: 226%;
+    }
+
+    .connect {
+        gap: 5px;
+        font-size: 13px;
+    }
+
+    .intro {
+        padding: 35px 0 45px;
+    }
+
+    .copy p {
+        font-size: 16px;
+    }
+
+    .glint {
+        font-size: 32px;
+    }
+
+    .glint.tiny {
+        font-size: 16px;
+    }
+
+    .features {
+        gap: 40px;
+    }
+
+    article h3 span {
+        font-size: 20px;
+    }
+
+    .bio {
+        padding-bottom: 30px;
+    }
+
+    footer {
+        padding: 24px 0 35px;
+    }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 390px) {
+
+    .label small {
+        display: none;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 370px) {
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    h1 {
+        font-size: 54px;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+}
+
+/* ========================================
+   26. Pause animations
+   ======================================== */
+
+html.paused {
+    scroll-behavior: auto;
+}
+
+.paused *,
+.paused *::before,
+.paused *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+}
+
+/* ========================================
+   27. Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        translate: none !important;
+    }
+}
+/* ========================================
+   28. Pixel art project logos
+   ======================================== */
+
+/* Coffee and ramen project titles */
+
+.entry:has(a[href="https://chewytapioca.github.io/cafe/"]) h4,
+.entry:has(a[href="https://noodleshrine.vercel.app"]) h4 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+/* Shared pixel art styling */
+
+.entry:has(a[href="https://chewytapioca.github.io/cafe/"]) h4::before,
+.entry:has(a[href="https://noodleshrine.vercel.app"]) h4::before {
+    content: "";
+    display: inline-block;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    image-rendering: pixelated;
+    mix-blend-mode: multiply;
+
+    transition: transform 0.4s ease;
+}
+
+/* Cà Phê Cloud */
+
+.entry:has(a[href="https://chewytapioca.github.io/cafe/"]) h4::before {
+    background-image: url("coffee.webp");
+    animation: coffeeFloat 3.5s ease-in-out infinite;
+}
+
+/* Noodle Shrine */
+
+.entry:has(a[href="https://noodleshrine.vercel.app"]) h4::before {
+    background-image: url("ramen.webp");
+    animation: ramenFloat 4s ease-in-out infinite;
+    animation-delay: -1.5s;
+}
+
+/* Keep technology labels aligned right */
+
+.entry[data-type="web"] h4 small {
+    margin-left: auto;
+}
+
+/* ========================================
+   29. Pixel art hover animations
+   ======================================== */
+
+.entry:has(a[href="https://chewytapioca.github.io/cafe/"]):hover h4::before {
+    animation: coffeeWiggle 0.65s ease;
+}
+
+.entry:has(a[href="https://noodleshrine.vercel.app"]):hover h4::before {
+    animation: ramenWiggle 0.65s ease;
+}
+
+/* Floating coffee */
+
+@keyframes coffeeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Floating ramen */
+
+@keyframes ramenFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+/* Coffee wiggle */
+
+@keyframes coffeeWiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-12deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(10deg) scale(1.15);
+    }
+
+    75% {
+        transform: rotate(-5deg) scale(1.05);
+    }
+}
+
+/* Ramen bounce */
+
+@keyframes ramenWiggle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-10px) rotate(-8deg);
+    }
+
+    60% {
+        transform: translateY(-4px) rotate(8deg);
+    }
+
+    80% {
+        transform: translateY(-2px);
+    }
+}
+
+/* ========================================
+   30. Mobile pixel logos
+   ======================================== */
+
+@media (max-width: 760px) {
+
+    .entry:has(a[href="https://chewytapioca.github.io/cafe/"]) h4::before,
+    .entry:has(a[href="https://noodleshrine.vercel.app"]) h4::before {
+        width: 42px;
+        height: 42px;
+    }
+
+    .entry[data-type="web"] h4 small {
+        margin-left: 0;
+    }
+}
+/* ========================================
+   31. Data science project pixel logos
+   ======================================== */
+
+.entry[data-type="data"] h4 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.entry[data-type="data"] h4::before {
+    content: "";
+    display: inline-block;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    image-rendering: pixelated;
+    mix-blend-mode: multiply;
+
+    transition: transform 0.4s ease;
+}
+
+/* Health disparities — pink pixel heart */
+
+.entry[data-type="data"]:has(a[href*="health-datathon2026"]) h4::before {
+    background-image: url("heart.webp");
+    background-size: 80%;
+    animation: pixelHeartbeat 2.5s ease-in-out infinite;
+}
+
+/* Students, Habits & Income — pixel money */
+
+.entry[data-type="data"]:last-child h4::before {
+    background-image: url("money.webp");
+    animation: moneyFloat 3.5s ease-in-out infinite;
+}
+
+/* Align technology labels */
+
+.entry[data-type="data"] h4 small {
+    margin-left: auto;
+}
+
+/* ========================================
+   32. Pixel heart animations
+   ======================================== */
+
+@keyframes pixelHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+.entry[data-type="data"]:has(a[href*="health-datathon2026"]):hover h4::before {
+    animation: heartPop 0.7s ease;
+}
+
+@keyframes heartPop {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.2) rotate(-10deg);
+    }
+
+    60% {
+        transform: scale(1.1) rotate(10deg);
+    }
+
+    80% {
+        transform: scale(1.05) rotate(-5deg);
+    }
+}
+
+/* ========================================
+   33. Pixel money animations
+   ======================================== */
+
+@keyframes moneyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+.entry[data-type="data"]:last-child:hover h4::before {
+    animation: moneyWiggle 0.7s ease;
+}
+
+@keyframes moneyWiggle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotate(-12deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(10deg);
+    }
+
+    75% {
+        transform: translateY(-3px) rotate(-6deg);
+    }
+}
+
+/* ========================================
+   34. Mobile adjustments
+   ======================================== */
+
+@media (max-width: 760px) {
+
+    .entry[data-type="data"] h4::before {
+        width: 42px;
+        height: 42px;
+    }
+
+    .entry[data-type="data"] h4 small {
+        margin-left: 0;
+    }
+}
